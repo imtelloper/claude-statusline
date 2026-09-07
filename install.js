@@ -44,6 +44,7 @@ function download(url) {
     type: 'command',
     command: 'node -e "require(require(\'os\').homedir()+\'/.claude/statusline.js\')"',
     padding: 0,
+    refreshInterval: 3, // 초 — 이벤트 갱신에 더해 3초마다 재실행 (유휴 중에도 갱신)
   };
   fs.writeFileSync(settingsPath, JSON.stringify(s, null, 2) + '\n');
   console.log('✓ statusLine merged → ' + settingsPath);
